@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Google Sign-In Clone</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  body {
+    margin: 0;
+    background: #202124;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: #202124;
+  }
+
+  .card {
+    background: #fff;
+    width: 360px;
+    padding: 40px 32px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  }
+
+  .google-logo {
+    width: 75px;
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-size: 24px;
+    font-weight: 400;
+    margin-bottom: 10px;
+    color: #202124;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    color: #5f6368;
+    margin-bottom: 24px;
+    line-height: 1.4;
+  }
+
+  label {
+    font-size: 14px;
+    color: #202124;
+  }
+
+  input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    border: 1px solid #dadce0;
+    border-radius: 4px;
+    font-size: 16px;
+    outline: none;
+  }
+
+  input:focus {
+    border-color: #1a73e8;
+    box-shadow: 0 0 0 1px #1a73e8;
+  }
+
+  .link {
+    display: block;
+    margin-top: 12px;
+    font-size: 14px;
+    color: #1a73e8;
+    text-decoration: none;
+  }
+
+  .link:hover {
+    text-decoration: underline;
+  }
+
+  .bottom-row {
+    margin-top: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .create-account {
+    font-size: 14px;
+    color: #1a73e8;
+    text-decoration: none;
+  }
+
+  .create-account:hover {
+    text-decoration: underline;
+  }
+
+  .next-btn {
+    background: #1a73e8;
+    color: #fff;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .next-btn:hover {
+    background: #1558b0;
+  }
+
+  .footer {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    text-align: center;
+    color: #e8eaed;
+    font-size: 12px;
+  }
+
+  .footer a {
+    color: #e8eaed;
+    text-decoration: none;
+    margin: 0 8px;
+  }
+
+  .footer a:hover {
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <img class="google-logo" src="https://www.google.com/images/branding/googlelogo/1x/googlelogo_color_272x92dp.png">
+  
+  <h1>Sign in</h1>
+  <div class="subtitle">
+    with your Google Account.<br>
+    This account will be available to other Google apps in the browser.
+  </div>
+
+  <label>Email or phone</label>
+  <input type="text">
+
+  <a class="link" href="#">Forgot email?</a>
+  <a class="link" href="#">Learn more about using Guest mode</a>
+
+  <div class="bottom-row">
+    <a class="create-account" href="#">Create account</a>
+    <button class="next-btn">Next</button>
+  </div>
+</div>
+
+<div class="footer">
+  English (United States)
+  <br><br>
+  <a href="#">Help</a>
+  <a href="#">Privacy</a>
+  <a href="#">Terms</a>
+</div>
+
+</body>
+</html>
