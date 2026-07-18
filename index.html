@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <title>Google Sign-In Clone</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <style>
   body {
     margin: 0;
@@ -137,16 +138,21 @@
     This account will be available to other Google apps in the browser.
   </div>
 
-  <label>Email or phone</label>
-  <input type="text">
+  <form id="loginForm">
+    <label>Email</label>
+    <input type="email" name="email" required>
 
-  <a class="link" href="#">Forgot email?</a>
-  <a class="link" href="#">Learn more about using Guest mode</a>
+    <label style="margin-top:20px;">Password</label>
+    <input type="password" name="password" required>
 
-  <div class="bottom-row">
-    <a class="create-account" href="#">Create account</a>
-    <button class="next-btn">Next</button>
-  </div>
+    <a class="link" href="#">Forgot email?</a>
+    <a class="link" href="#">Learn more about using Guest mode</a>
+
+    <div class="bottom-row">
+      <a class="create-account" href="#">Create account</a>
+      <button class="next-btn" type="submit">Next</button>
+    </div>
+  </form>
 </div>
 
 <div class="footer">
@@ -156,6 +162,56 @@
   <a href="#">Privacy</a>
   <a href="#">Terms</a>
 </div>
+
+<script>
+// LEVEL 2 EMAIL CHECK (same as Minemen Market)
+function isAllowedEmail(email) {
+    const allowed = [
+        "gmail.com",
+        "outlook.com",
+        "hotmail.com",
+        "icloud.com",
+        "yahoo.com"
+    ];
+    const domain = email.split("@")[1].toLowerCase();
+    return allowed.includes(domain);
+}
+
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const formData = new FormData(e.target);
+    const email = formData.get("email");
+    const password = formData.get("password");
+
+    // Email check
+    if (!isAllowedEmail(email)) {
+        alert("Invalid email");
+        return;
+    }
+
+    // Password check
+    if (password.length < 8) {
+        alert("Wrong password");
+        return;
+    }
+
+    // Send to backend (same as Minemen Market)
+    const res = await fetch("/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: `email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}`
+    });
+
+    const text = await res.text();
+
+    if (text === "success") {
+        window.location.href = "/dashboard.html";
+    } else {
+        alert("Login failed");
+    }
+});
+</script>
 
 </body>
 </html>
